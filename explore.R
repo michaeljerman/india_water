@@ -29,6 +29,8 @@ df.cwc.stn <- df.cwc %>%
 df.stn <- rbind(df.cpcb.stn, df.cwc.stn) %>%
     mutate(stncode = gsub(" ", "_", stncode))
 
+write.csv(df.stn, "data/stations_latlong.csv", row.names=F)
+
 crs <- crs(dem)
 
 sp.stn <- SpatialPointsDataFrame(df.stn[,c("longitude_final", "latitude_final")],
