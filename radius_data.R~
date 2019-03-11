@@ -1,0 +1,15 @@
+library(tidyverse)
+library(readstata13)
+library(geosphere) # for haversine distance
+
+dat_dir <- "WorldBank_WaterQualityData_India/"
+
+df.cpcb <- read.dta13(paste0(dat_dir, "cpcb_data_all.dta"))
+df.cwc <- read.dta13(paste0(dat_dir, "cwc_data_all.dta"))
+
+df.stp <- read.csv("data/stp_clean.csv") %>%
+    filter(!is.na(long), !is.na(lat), !is.na(year)) %>% 
+    rename(stp_index = index)
+
+df.stn_pairs <- read.csv("data/stn_pairs.csv")
+df.stn_stp <- read.csv("data/stn_plants.csv")
