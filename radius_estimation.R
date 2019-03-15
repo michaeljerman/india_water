@@ -53,56 +53,56 @@ df <- do.call(rbind, df.list)
 df.est <- df %>%
     mutate(downstream = ifelse(downstream == "TRUE", 1, 0),
            post_stp = as.numeric(tau >= 0)*downstream,
-           logbod = log(bod)*(bod>0),
-           logcod = log(cod)*(cod>0),
-           logfcoli = log(fcoli)*(fcoli>0),
-           logec1 = log(ec1)*(ec1>0),
-           logec2 = log(ec2)*(ec2>0),
-           logno2no3 = log(no2no3)*(no2no3>0),
+           abod = asinh(bod),
+           acod = asinh(cod),
+           afcoli = asinh(fcoli),
+           aec1 = asinh(ec1),
+           aec2 = asinh(ec2),
+           ano2no3 = asinh(no2no3),
            stp_distance = as.numeric(as.character(stp_distance))) %>%
-    filter(stp_distance < 10000)
+    filter(stp_distance < 5000)
 
-lm.bod.1 <- felm(logbod ~ post_stp | stncode, data=df.est)
+lm.bod.1 <- felm(abod ~ post_stp | stncode, data=df.est)
 summary(lm.bod.1)
 
-lm.bod.2 <- felm(logbod ~ post_stp + factor(stncode):tau | stncode,
+lm.bod.2 <- felm(abod ~ post_stp  + post_stp:tau + tau:factor(stp_index) | stncode,
     data=df.est)
 summary(lm.bod.2)
 
 
-lm.cod.1 <- felm(logcod ~ post_stp | stncode, data=df.est)
+lm.cod.1 <- felm(acod ~ post_stp | stncode, data=df.est)
 summary(lm.cod.1)
 
-lm.cod.2 <- felm(logcod ~ post_stp | stncode + factor(stp_index):factor(tau),  
+lm.cod.2 <- felm(acod ~ post_stp + factor(stp_index):tau  | stncode,
     data=df.est)
 summary(lm.cod.2)
 
 
-lm.fcoli.1 <- felm(logfcoli ~ post_stp | stncode, data=df.est)
+lm.fcoli.1 <- felm(afcoli ~ post_stp | stncode, data=df.est)
 summary(lm.fcoli.1)
 
-lm.fcoli.2 <- felm(logfcoli ~ post_stp | stncode + factor(stp_index):factor(tau),  
+lm.fcoli.2 <- felm(afcoli ~ post_stp | stncode + factor(stp_index):factor(tau),  
     data=df.est)
 summary(lm.fcoli.2)
 
 
-lm.ec1.1 <- felm(logec1 ~ post_stp | stncode, data=df.est)
+lm.ec1.1 <- felm(aec1 ~ post_stp | stncode, data=df.est)
 summary(lm.ec1.1)
 
-lm.ec1.2 <- felm(logec1 ~ post_stp | stncode + factor(stp_index):factor(tau),  
+lm.ec1.2 <- felm(aec1 ~ post_stp | stncode + factor(stp_index):factor(tau),  
     data=df.est)
 summary(lm.ec1.2)
 
-lm.ec2.1 <- felm(logec2 ~ post_stp | stncode, data=df.est)
+lm.ec2.1 <- felm(aec2 ~ post_stp | stncode, data=df.est)
 summary(lm.ec2.1)
 
-lm.ec2.2 <- felm(logec2 ~ post_stp | stncode + factor(stp_index):factor(tau),  
+lm.ec2.2 <- felm(aec2 ~ post_stp | stncode + factor(stp_index):factor(tau),  
     data=df.est)
 summary(lm.ec2.2)
 
-lm.no2no3.1 <- felm(logno2no3 ~ post_stp | stncode, data=df.est)
+lm.no2no3.1 <- felm(ano2no3 ~ post_stp | stncode, data=df.est)
 summary(lm.no2no3.1)
 
-lm.no2no3.2 <- felm(logno2no3 ~ post_stp | stncode + factor(stp_index):factor(tau),  
+lm.no2no3.2 <- felm(ano2no3 ~ post_stp | stncode + factor(stp_index):factor(tau),  
     data=df.est)
 summary(lm.no2no3.2)
