@@ -1,0 +1,101 @@
+#+latex_header: \usepackage{fullpage} 
+#+options: toc:nil num:nil 
+#+title: Preliminary Results
+#+date: \today
+#+author: Michael Jerman
+
+* Summary
+
+The construction of sewage treatment plants in India has no measurable effects on pollution levels. This result is supported by a wide range of empirical specifications and identification strategies, and is consistent with previous research on the subject. Two plausible explanations for this empirical result are:
+
+1. Low sewage treatment capacity. Relative to the generation of household and industrial waste, most municipalities in India treat a very small percentage of wastewater before it is released into waterways.
+
+2. Poor institutional oversight and insufficient capital investment. Anecdotal evidence suggests that many sewage treatment facilities are poorly managed and operate well below potential, sometimes due to high depreciation rates of physical capital and low ongoing investment after the initial construction of the facility.
+
+
+* Estimation 
+
+The basic estimation strategy is a difference-in-differences approach, where pollution levels are compared between monitoring stations upstream of a sewage treatment plant with pollution downstream, both before and after the construction of the sewage treatment plant:
+$$ Y_{it} = \beta STP_{it} + \alpha_i + \varepsilon_{it}, $$
+where $Y_{it}$ is the pollution level measured at station $i$ $t$ years after the treatment plant opens, $STP_{it}$ is an indicator variable equal to one if station $i$ has an operational treatment plant upstream in time $t$, and $\alpha_i$ is a monitoring station specific fixed effect that allows for nonparametric variation in average pollution levels at station level. 
+
+Each sewage treatment plant is matched to nearby monitoring stations in the same watershed within a radius $d$ of the monitoring station. Omitting stations further away from a sewage treatment plant ensures that the treatment effect is estimated relative to conditions local to each treatment plant. Any temporal variation in regional conditions, such as weather or secular changes in pollution generation, will be captured by comparing nearby monitoring stations with one another.
+
+The estimating equation above can be modified by including treatment plant specific time trends or treatment plant by time fixed effects to account for regional pollution trends. Additionally, the treatment variable can be interacted with time dummies, which allows for the analysis of time-varying (or delayed) treatment effects. 
+
+** Results
+Table 1 reports the baseline results of a simple difference-in-differences estimation. The results are mixed, but there does not appear to be a consistent reduction in measured pollution levels following the construction of a sewage treatment plant. This result is strengthened by the addition of treatment plant specific time trends and treatment plant by time fixed effects (tables 2 and 3), which in general show no significant reduction in pollution levels after controlling for local conditions specific to the sewage treatment plant. Note that there is not enough power to estimate the effects for electrical condictivity and nitrite/nitrates in the latter specification.
+
+These results are robust to a variety of parameterizations and data transformations (robustness results are presently omitted for brevity).  Changes in $d$ (the radius of included monitoring stations) do not affect these results (values of $d$ that were tested range from 5km to 50km). Further, careful analysis of downstream stations for each of the years before and after the construction of a sewage treatment plant do not indicate any delayed effect or significant time-heterogeneity in the effects. Lastly, choosing a different transformation of the pollution variables (unadjusted, inverse hyperbolic sine) have no effect on estimation results. Finally, reducing the sample to include only the monitoring station immediately upstream and immediately downstream of each sewage treatment plant has no effect on the results.
+
+\begin{table}[!htbp] \centering 
+  \caption{Difference in differences} 
+  \label{} 
+\begin{tabular}{@{\extracolsep{5pt}}lccccc} 
+\\[-1.8ex]\hline 
+\hline \\[-1.8ex] 
+ & \multicolumn{5}{c}{\textit{Dependent variable:}} \\ 
+\cline{2-6} 
+\\[-1.8ex] & logbod & logcod & logfcoli & logec1 & logno2no3 \\ 
+\\[-1.8ex] & (1) & (2) & (3) & (4) & (5)\\ 
+\hline \\[-1.8ex] 
+ Post STP Construction & $-$0.044$^{***}$ & 0.029 & 0.139$^{**}$ & $-$0.060$^{**}$ & $-$0.132 \\ 
+  & (0.017) & (0.035) & (0.060) & (0.025) & (0.111) \\ 
+  & & & & & \\ 
+\hline \\[-1.8ex] 
+Observations & 6,139 & 2,276 & 5,613 & 664 & 372 \\ 
+R$^{2}$ & 0.893 & 0.780 & 0.836 & 0.920 & 0.766 \\ 
+\hline 
+\hline \\[-1.8ex] 
+\textit{Note:}  & \multicolumn{5}{r}{$^{*}$p$<$0.1; $^{**}$p$<$0.05; $^{***}$p$<$0.01} \\ 
+ & \multicolumn{5}{r}{Standard errors in parentheses. Stations within 20km of a sewage treatment plant are included. All regressions include STP fixed effects} \\ 
+\end{tabular} 
+\end{table} 
+
+\begin{table}[!htbp] \centering 
+  \caption{Difference in differences, STP-specific time trends} 
+  \label{} 
+\begin{tabular}{@{\extracolsep{5pt}}lccccc} 
+\\[-1.8ex]\hline 
+\hline \\[-1.8ex] 
+ & \multicolumn{5}{c}{\textit{Dependent variable:}} \\ 
+\cline{2-6} 
+\\[-1.8ex] & logbod & logcod & logfcoli & logec1 & logno2no3 \\ 
+\\[-1.8ex] & (1) & (2) & (3) & (4) & (5)\\ 
+\hline \\[-1.8ex] 
+ Post STP Construction & 0.023 & 0.016 & $-$0.140$^{**}$ & $-$0.008 & 0.009 \\ 
+  & (0.020) & (0.045) & (0.071) & (0.036) & (0.162) \\ 
+  & & & & & \\ 
+\hline \\[-1.8ex] 
+Observations & 6,139 & 2,276 & 5,613 & 664 & 372 \\ 
+R$^{2}$ & 0.919 & 0.811 & 0.871 & 0.952 & 0.860 \\ 
+\hline 
+\hline \\[-1.8ex] 
+\textit{Note:}  & \multicolumn{5}{r}{$^{*}$p$<$0.1; $^{**}$p$<$0.05; $^{***}$p$<$0.01} \\ 
+ & \multicolumn{5}{r}{Standard errors in parentheses. Stations within 20km of a sewage treatment plant are included. All regressions include monitoring station fixed effects and STP-specific time trends} \\ 
+\end{tabular} 
+\end{table} 
+
+\begin{table}[!htbp] \centering 
+  \caption{Difference in differences, STP by time fixed effects} 
+  \label{} 
+\begin{tabular}{@{\extracolsep{5pt}}lccc} 
+\\[-1.8ex]\hline 
+\hline \\[-1.8ex] 
+ & \multicolumn{3}{c}{\textit{Dependent variable:}} \\ 
+\cline{2-4} 
+\\[-1.8ex] & logbod & logcod & logfcoli \\ 
+\\[-1.8ex] & (1) & (2) & (3)\\ 
+\hline \\[-1.8ex] 
+ Post STP Construction & 0.022 & 0.012 & $-$0.091 \\ 
+  & (0.020) & (0.062) & (0.058) \\ 
+  & & & \\ 
+\hline \\[-1.8ex] 
+Observations & 6,139 & 2,276 & 5,613 \\ 
+R$^{2}$ & 0.970 & 0.922 & 0.970 \\ 
+\hline 
+\hline \\[-1.8ex] 
+\textit{Note:}  & \multicolumn{3}{r}{$^{*}$p$<$0.1; $^{**}$p$<$0.05; $^{***}$p$<$0.01} \\ 
+ & \multicolumn{3}{r}{Standard errors in parentheses. Stations within 20km of a sewage treatment plant are included. All regressions include monitoring station fixed effects and STP by year fixed effects} \\ 
+\end{tabular} 
+\end{table} 
