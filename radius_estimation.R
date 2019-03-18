@@ -2,6 +2,8 @@ library(tidyverse)
 library(readstata13)
 library(pbapply)
 library(lfe)
+library(stargazer)
+
 
 df.rad <- read.csv("data/stp_stn_radius.csv") %>%
     mutate(stp_index = as.numeric(as.character(stp_index)),
@@ -46,7 +48,7 @@ stp_obs <- function(stp){
     return(df.out)
 }
 
-df.list <- pblapply(stp_vec, stp_obs, cl=3)
+df.list <- pblapply(stp_vec, stp_obs, cl=8)
 
 df <- do.call(rbind, df.list)
 
@@ -59,16 +61,21 @@ df.est <- df %>%
            aec1 = asinh(ec1),
            aec2 = asinh(ec2),
            ano2no3 = asinh(no2no3),
+           logbod = log(bod),
+           logcod = log(cod),
+           logfcoli = log(fcoli),
+           logec1 = log(ec1),
+           logec2 = log(ec2),
+           logno2no3 = log(no2no3)           
            stp_distance = as.numeric(as.character(stp_distance))) %>%
-    filter(stp_distance < 5000)
+    filter(stp_distance < 20000)
 
 lm.bod.1 <- felm(abod ~ post_stp | stncode, data=df.est)
-summary(lm.bod.1)
 
 lm.bod.2 <- felm(abod ~ post_stp  + post_stp:tau + tau:factor(stp_index) | stncode,
     data=df.est)
-summary(lm.bod.2)
 
+stargazer(lm.bod.1, type="text")
 
 lm.cod.1 <- felm(acod ~ post_stp | stncode, data=df.est)
 summary(lm.cod.1)
