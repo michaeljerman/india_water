@@ -1,0 +1,80 @@
+% Created 2019-03-19 Tue 13:24
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{fixltx2e}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{marvosym}
+\usepackage{wasysym}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\tolerance=1000
+\usepackage{fullpage}
+\author{Michael Jerman}
+\date{\today}
+\title{Prelminary Results (version 2)}
+\hypersetup{
+  pdfkeywords={},
+  pdfsubject={},
+  pdfcreator={Emacs 24.5.1 (Org mode 8.2.10)}}
+\begin{document}
+
+\maketitle
+
+\section*{Summary}
+\label{sec-1}
+
+The construction of sewage treatment plants in India has no measurable effects on pollution levels. This result is supported by a wide range of empirical specifications and identification strategies, and is consistent with previous research on the subject. Two plausible explanations for this empirical result are:
+
+\begin{enumerate}
+\item Low sewage treatment capacity. Relative to the generation of household and industrial waste, most municipalities in India treat a very small percentage of wastewater before it is released into waterways.
+
+\item Poor institutional oversight and insufficient capital investment. Anecdotal evidence suggests that many sewage treatment facilities are poorly managed and operate well below potential, sometimes due to high depreciation rates of physical capital and low ongoing investment after the initial construction of the facility.
+\end{enumerate}
+
+
+\section*{Data}
+\label{sec-2}
+
+\section*{Estimation}
+\label{sec-3}
+
+The primary goal is to estimate the effect that STPs have on pollution levels. However, there are many unobservable factors that influence pollution levels beyond the construction of STPs, such as population changes, agricultural intensity, and industrialization. A simple comparison of pollution levels before an STP is built to after is confounded by these other factors. For instance, the construction of an STP may correspond to a downturn in the economy of the area surrounding the plant, which would slow both immigration and industrial production in that area. Since both of these factors could be expected to decrease pollution, it would be impossible to describe any measured decrease in pollution levels downstream of the STP to the construction of the plant itself rather than the other contemporaneous changes. Similarly, the absense of any observed decreases in pollution is not necessarily indicicative of STP inadequacy if other factors are simultaneously increasing pollution levels.
+
+The unidirectional nature of pollution along rivers allows for a sollution to this identification problem. When a STP is built, any changes in pollution as a result of the STP will only be felt downstream. Upstream pollution levels should be unaffceted. Comparing measured pollution downstream of a STP with pollution upstream of an STP, both before and after construction (a "difference-in-differences" approach) will mitigate any confounding factors that are affecting all monitoring stations equally. Pollution levels upstream of a STP therefore act as a control group, providing a plausible counterfactual level of pollution to that what is observed at downstream monitoring stations. 
+
+Formally, the effect of a sewage treatment plant on pollution is modeled as 
+$$Y_{ip\tau} = \sum_\tau \beta_\tau D_{ip} + \alpha_i + \gamma_{p\tau} + \varepsilon_{ip\tau}$$
+Here, $Y_{ip\tau}$ is the pollution level measured at monitoring station $i$, in the viscinity of STP $p$, $\tau$ years since the plant was built ($\tau=0$ corresponds to the year in which the plant was built). The indicator variable $D_{ip}$ is equal to one if monitoring station $i$ is downstream of STP $p$ (zero otherwise). The fixed effects $\alpha_i$ and $\gamma_{p\tau}$ control for average pollution levels at each monitoring station and any time-varying factors that affect all stations nearby a STP, respectively. The error term $\varepsilon_{ip\tau}$ is assumed to be mean zero. 
+
+The coeffcients $\beta_\tau$ therefore measures the difference between the average pollution levels at the downstream and upstream monitoring stations each year before and after STP construction. If STP construction is associated with a decrease in downstream pollution, $\beta_\tau$ would zero in expectation whenever $\tau <0$ (before an STP is contructed), then negative whenever $\tau \geq 0$.
+
+\subsection*{Results}
+\label{sec-3-1}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.9\linewidth]{./bod.png}
+\caption{Figure 1: Percentage change in BOD downstream of a STP relative to upstream BOD}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.9\linewidth]{./cod.png}
+\caption{Figure 2: Percentage change in COD downstream of a STP relative to upstream COD}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.9\linewidth]{./fcoli.png}
+\caption{Figure 3: Percentage change in FCOLI downstream of a STP relative to upstream FCOLI}
+\end{figure}
+% Emacs 24.5.1 (Org mode 8.2.10)
+\end{document}

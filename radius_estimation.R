@@ -143,6 +143,39 @@ lm.bod.6 <- felm(logbod ~ downstream:factor(tau) | stncode + factor(stp_index):f
 lm.cod.6 <- felm(logcod ~ downstream:factor(tau) | stncode+ factor(stp_index):factor(tau), data=df.est.6)
 lm.fcoli.6 <- felm(logfcoli ~ downstream:factor(tau) | stncode+ factor(stp_index):factor(tau), data=df.est.6)
 
+coef <- coefficients(lm.bod.6)-coefficients(lm.bod.6)[5]
+df.gg.bod <- data.frame(y = coef,
+                        upper = coef + 1.96*lm.bod.6$se,
+                        lower = coef - 1.96*lm.bod.6$se,
+                        tau = seq(-5, 5))
+
+p.bod <- ggplot(df.gg.bod) +
+    geom_point(aes(x = tau, y=y)) + 
+    geom_errorbar(aes(x= tau, ymax=upper, ymin=lower))
+ggsave("bod.png", p.bod)
+
+coef <- coefficients(lm.cod.6)-coefficients(lm.cod.6)[5]
+df.gg.cod <- data.frame(y = coef,
+                        upper = coef + 1.96*lm.cod.6$se,
+                        lower = coef - 1.96*lm.cod.6$se,
+                        tau = seq(-5, 5))
+
+p.cod <- ggplot(df.gg.cod) +
+    geom_point(aes(x = tau, y=y)) + 
+    geom_errorbar(aes(x= tau, ymax=upper, ymin=lower))
+ggsave("cod.png", p.cod)
+
+coef <- coefficients(lm.fcoli.6)-coefficients(lm.fcoli.6)[5]
+df.gg.fcoli <- data.frame(y = coef,
+                        upper = coef + 1.96*lm.fcoli.6$se,
+                        lower = coef - 1.96*lm.fcoli.6$se,
+                        tau = seq(-5, 5))
+
+p.fcoli <- ggplot(df.gg.fcoli) +
+    geom_point(aes(x = tau, y=y)) + 
+    geom_errorbar(aes(x= tau, ymax=upper, ymin=lower))
+ggsave("fcoli.png", p.fcoli)
+
 
 lm.bod.2a <- felm(logbod ~ post_stp + post_stp:tau + tau + downstream:tau + factor(stp_index):tau | stncode, data=df.est)
 lm.cod.2a <- felm(logcod ~ post_stp + post_stp:tau + tau + downstream:tau + factor(stp_index):tau | stncode, data=df.est)
