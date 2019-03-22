@@ -1,0 +1,8 @@
+* Todo
+** run naive treatment regs
+** power estimation?
+** capacity as a percentage of generation?
+
+* Results
+** Naive Treatment diff-in-diff
+** STP-specific diff-in-diff
