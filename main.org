@@ -1,4 +1,5 @@
 * Todo
+** Just consider Ganga
 ** run naive treatment regs
 ** power estimation?
 ** capacity as a percentage of generation?
