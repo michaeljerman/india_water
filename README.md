@@ -1,25 +1,10 @@
-Sewage Treatment and River Pollution in India
-=============================================
+Estimating the Effects of Sewage Treatment
+==========================================
 
-Results
--------
+The simplest approach to estimating the effects of sewage treatment plant (STP) construction on pollution levels is to simply compare pollution levels before and after STP construction. Obtaining plausible estimates of the causal effect of STPs (the "treatment effect") requires the identification of valid "treatment" and "control" monitoring stations, where the stations in the control group will serve as the counterfactual--what would have happened to pollution levels at the treated stations had they not been treated.
 
-### STP Radius Estimatation
+The unique properties of rivers create opportunities for identifying the treatment and control groups. First, water flow (and hence pollution flow) is unidirectional. A STP built along a river can only have an effect on pollution levels measured at downstream monitoring stations--upstream stations will not be affected and can therefore serve as a control group. Second, pollution concentrations in a river decrease substantially as the distance from the point-source increases. This is due to dilution, as moving downstream increases the size of the catchment area, and is due to ecological processes that decrease pollution over time. Because of this, the effect of STP construction on pollution levels decreases as the downstream distance from the STP gets larger.
 
--   Sample is restricted to monitoring stations within \(d\) kilometers of a sewage treatment plant
--   Monitoring stations are considered treated if the are downstream of the nearest STP
+A simple estimation of the treatment effect can therefore be estimated by considering monitoring stations within *d* kilometers downstream of an STP as the treatment group, with all other monitoring stations acting as a control. Given the heterogeneity in volume, flow, and pollution point-sources along India's rivers, there is very little prior knowledge that can be used to select a universally appropriate value for the parameter *d*. Each estimation of the treatment effect will therefore be performed using a variety of distances.
 
-#### STP by Time Fixed Effects
-
--   Changes in pollution levels common to all stations in a given STP region are allowed to vary nonparametrically
-
-| Pollutant       | \(d = 5km\)           | \(d = 10km\)           | \(d = 20km\)           |
-|-----------------|-----------------------|------------------------|------------------------|
-| BOD             | ![](./bod_5km.png)    | ![](./bod_10km.png)    | ![](./bod_20km.png)    |
-| COD             | ![](./cod_5km.png)    | ![](./cod_10km.png)    | ![](./cod_20km.png)    |
-| FCOLI           | ![](./fcoli_5km.png)  | ![](./fcoli_10km.png)  | ![](./fcoli_20km.png)  |
-| Nitrite/Nitrate | ![](./no2no3_5km.png) | ![](./no2no3_10km.png) | ![](./no2no3_20km.png) |
-| Conductivity    | ![](./ec_5km.png)     | ![](./ec_10km.png)     | ![](./ec_20km.png)     |
-| Ammonia         | ![](./nh3_5km.png)    | ![](./nh3_10km.png)    | ![](./nh3_20km.png)    |
-
-
+&lt;table style="text-align:center"&gt;&lt;caption&gt;&lt;strong&gt;Effect of STP Construction on log(BOD)&lt;/strong&gt;&lt;/caption&gt; &lt;tr&gt;&lt;td colspan="4" style="border-bottom: 1px solid black"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td colspan="3"&gt;&lt;em&gt;Dependent variable:&lt;/em&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td colspan="3" style="border-bottom: 1px solid black"&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td colspan="3"&gt;poll&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td&gt;(1)&lt;/td&gt;&lt;td&gt;(2)&lt;/td&gt;&lt;td&gt;(3)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td colspan="4" style="border-bottom: 1px solid black"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="text-align:left"&gt;Post STP Construction&lt;/td&gt;&lt;td&gt;0.036&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td&gt;(0.030)&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;upSTP<sub>10k</sub>&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;0.010&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;(0.027)&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;upSTP<sub>20k</sub>&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;-0.077&lt;sup&gt;\*\*\*&lt;/sup&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;(0.023)&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td colspan="4" style="border-bottom: 1px solid black"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="text-align:left"&gt;Observations&lt;/td&gt;&lt;td&gt;15,738&lt;/td&gt;&lt;td&gt;15,738&lt;/td&gt;&lt;td&gt;15,738&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;R&lt;sup&gt;2&lt;/sup&gt;&lt;/td&gt;&lt;td&gt;0.796&lt;/td&gt;&lt;td&gt;0.796&lt;/td&gt;&lt;td&gt;0.796&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td colspan="4" style="border-bottom: 1px solid black"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;em&gt;Note:&lt;/em&gt;&lt;/td&gt;&lt;td colspan="3" style="text-align:right"&gt;&lt;sup&gt;\*&lt;/sup&gt;p&lt;0.1; &lt;sup&gt;\*\*&lt;/sup&gt;p&lt;0.05; &lt;sup&gt;\*\*\*&lt;/sup&gt;p&lt;0.01&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td style="text-align:left"&gt;&lt;/td&gt;&lt;td colspan="3" style="text-align:right"&gt;Standard errors in parentheses. Stations within 20km of a sewage treatment plant are included. All regressions include STP fixed effects&lt;/td&gt;&lt;/tr&gt; &lt;/table&gt;

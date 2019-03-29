@@ -33,7 +33,6 @@ df.cwc <- read.dta13(paste0(dat_dir, "cwc_data_all.dta")) %>%
 df.poll <- rbind(df.cpcb, df.cwc)
 
 
-
 ## Event studies
 
 stp_vec <- unique(df.rad$stp_index)
