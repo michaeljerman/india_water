@@ -15,14 +15,14 @@ lm.bod.10 <- felm(poll ~ upSTP_10k | stncode, data = df.bod)
 lm.bod.20 <- felm(poll ~ upSTP_20k | stncode, data = df.bod)
 
 stargazer(lm.bod.5, lm.bod.10, lm.bod.20,
-          title="Difference in differences (d = 20km)",          
+          title="Effect of STP Construction on log(BOD)",                    
           type="html",
           covariate.labels=c("Post STP Construction"),
           keep.stat=c("n", "rsq"),
           notes="Standard errors in parentheses. Stations within 20km of a sewage treatment plant are included. All regressions include STP fixed effects")
 
 stargazer(lm.bod.2, lm.cod.2, lm.fcoli.2, lm.ec1.2, lm.no2no3.2,
-          title="Effect of STP Constructi",          
+
           type="html",
           covariate.labels=c("Post STP Construction"),
           keep.stat=c("n", "rsq"),
