@@ -38,7 +38,7 @@ lm.bod.10 <- felm(poll ~ treat | stncode, data = df.bod.10)
 lm.bod.20 <- felm(poll ~ treat | stncode, data = df.bod.20)
 
 
-lm.bod.5t <- felm(poll ~ treat + factor(stncode):year + year:tau |
+lm.bod.5t <- felm(poll ~ treat + factor(stncode):year + tau:treat |
                       stncode, data = df.bod.5)
 
 lm.bod.10t <- felm(poll ~ treat + factor(stncode):year + tau:treat |
