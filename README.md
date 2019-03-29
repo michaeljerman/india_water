@@ -175,3 +175,5 @@ The following figures show the estimated downstream pollution relative to upstre
 
 Power and Noise
 ---------------
+
+The river pollution environment features a large degree of statistical noise as pollution levels fluctuate considerably from year to year for unobserved reasons. Estimated standard errors in most specifications above are between 0.1 and 0.3 log points. A standard 95% confidence interval would not include 0 (no estimated effect) only if the point-estimate for the treatment effect were relatively large in magnitude. For instance, a STP that reduced downstream pollution levels by 20% would be unobserved in most of the specifications presented here (on average). Given the state of India's sewage treatment capacity relative to sewage generation, reductions of this magnitude are perhaps unlikely to occur.
