@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<title>Prelminary Results (version 2)</title>
+<!-- 2019-03-19 Tue 13:26 -->
+<meta  http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta  name="generator" content="Org-mode" />
+<meta  name="author" content="Michael Jerman" />
+<style type="text/css">
+ <!--/*--><![CDATA[/*><!--*/
+  .title  { text-align: center; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { color: green; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #ccc;
+    box-shadow: 3px 3px 3px #eee;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: visible;
+    padding-top: 1.2em;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    background-color: white;
+    top: -10px;
+    right: 10px;
+    padding: 3px;
+    border: 1px solid black;
+  }
+  pre.src:hover:before { display: inline;}
+  pre.src-sh:before    { content: 'sh'; }
+  pre.src-bash:before  { content: 'sh'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-R:before     { content: 'R'; }
+  pre.src-perl:before  { content: 'Perl'; }
+  pre.src-java:before  { content: 'Java'; }
+  pre.src-sql:before   { content: 'SQL'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.right  { text-align: center;  }
+  th.left   { text-align: center;   }
+  th.center { text-align: center; }
+  td.right  { text-align: right;  }
+  td.left   { text-align: left;   }
+  td.center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara:nth-child(2) { display: inline; }
+  .footpara { display: block; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  /*]]>*/-->
+</style>
+<script type="text/javascript">
+/*
+@licstart  The following is the entire license notice for the
+JavaScript code in this tag.
+
+Copyright (C) 2012-2013 Free Software Foundation, Inc.
+
+The JavaScript code in this tag is free software: you can
+redistribute it and/or modify it under the terms of the GNU
+General Public License (GNU GPL) as published by the Free Software
+Foundation, either version 3 of the License, or (at your option)
+any later version.  The code is distributed WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE.  See the GNU GPL for more details.
+
+As additional permission under GNU GPL version 3 section 7, you
+may distribute non-source (e.g., minimized or compacted) forms of
+that code without the copy of the GNU GPL normally required by
+section 4, provided you include this license notice and a URL
+through which recipients can access the Corresponding Source.
+
+
+@licend  The above is the entire license notice
+for the JavaScript code in this tag.
+*/
+<!--/*--><![CDATA[/*><!--*/
+ function CodeHighlightOn(elem, id)
+ {
+   var target = document.getElementById(id);
+   if(null != target) {
+     elem.cacheClassElem = elem.className;
+     elem.cacheClassTarget = target.className;
+     target.className = "code-highlighted";
+     elem.className   = "code-highlighted";
+   }
+ }
+ function CodeHighlightOff(elem, id)
+ {
+   var target = document.getElementById(id);
+   if(elem.cacheClassElem)
+     elem.className = elem.cacheClassElem;
+   if(elem.cacheClassTarget)
+     target.className = elem.cacheClassTarget;
+ }
+/*]]>*///-->
+</script>
+<script type="text/javascript" src="http://orgmode.org/mathjax/MathJax.js"></script>
+<script type="text/javascript">
+<!--/*--><![CDATA[/*><!--*/
+    MathJax.Hub.Config({
+        // Only one of the two following lines, depending on user settings
+        // First allows browser-native MathML display, second forces HTML/CSS
+        //  config: ["MMLorHTML.js"], jax: ["input/TeX"],
+            jax: ["input/TeX", "output/HTML-CSS"],
+        extensions: ["tex2jax.js","TeX/AMSmath.js","TeX/AMSsymbols.js",
+                     "TeX/noUndefined.js"],
+        tex2jax: {
+            inlineMath: [ ["\\(","\\)"] ],
+            displayMath: [ ['$$','$$'], ["\\[","\\]"], ["\\begin{displaymath}","\\end{displaymath}"] ],
+            skipTags: ["script","noscript","style","textarea","pre","code"],
+            ignoreClass: "tex2jax_ignore",
+            processEscapes: false,
+            processEnvironments: true,
+            preview: "TeX"
+        },
+        showProcessingMessages: true,
+        displayAlign: "center",
+        displayIndent: "2em",
+
+        "HTML-CSS": {
+             scale: 100,
+             availableFonts: ["STIX","TeX"],
+             preferredFont: "TeX",
+             webFont: "TeX",
+             imageFont: "TeX",
+             showMathMenu: true,
+        },
+        MMLorHTML: {
+             prefer: {
+                 MSIE:    "MML",
+                 Firefox: "MML",
+                 Opera:   "HTML",
+                 other:   "HTML"
+             }
+        }
+    });
+/*]]>*///-->
+</script>
+</head>
+<body>
+<div id="content">
+<h1 class="title">Prelminary Results (version 2)</h1>
+
+<div id="outline-container-sec-1" class="outline-2">
+<h2 id="sec-1">Summary</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+The construction of sewage treatment plants in India has no measurable effects on pollution levels. This result is supported by a wide range of empirical specifications and identification strategies, and is consistent with previous research on the subject. Two plausible explanations for this empirical result are:
+</p>
+
+<ol class="org-ol">
+<li>Low sewage treatment capacity. Relative to the generation of household and industrial waste, most municipalities in India treat a very small percentage of wastewater before it is released into waterways.
+</li>
+
+<li>Poor institutional oversight and insufficient capital investment. Anecdotal evidence suggests that many sewage treatment facilities are poorly managed and operate well below potential, sometimes due to high depreciation rates of physical capital and low ongoing investment after the initial construction of the facility.
+</li>
+</ol>
+</div>
+</div>
+
+
+<div id="outline-container-sec-2" class="outline-2">
+<h2 id="sec-2">Data</h2>
+</div>
+
+<div id="outline-container-sec-3" class="outline-2">
+<h2 id="sec-3">Estimation</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+The primary goal is to estimate the effect that STPs have on pollution levels. However, there are many unobservable factors that influence pollution levels beyond the construction of STPs, such as population changes, agricultural intensity, and industrialization. A simple comparison of pollution levels before an STP is built to after is confounded by these other factors. For instance, the construction of an STP may correspond to a downturn in the economy of the area surrounding the plant, which would slow both immigration and industrial production in that area. Since both of these factors could be expected to decrease pollution, it would be impossible to describe any measured decrease in pollution levels downstream of the STP to the construction of the plant itself rather than the other contemporaneous changes. Similarly, the absense of any observed decreases in pollution is not necessarily indicicative of STP inadequacy if other factors are simultaneously increasing pollution levels.
+</p>
+
+<p>
+The unidirectional nature of pollution along rivers allows for a sollution to this identification problem. When a STP is built, any changes in pollution as a result of the STP will only be felt downstream. Upstream pollution levels should be unaffceted. Comparing measured pollution downstream of a STP with pollution upstream of an STP, both before and after construction (a "difference-in-differences" approach) will mitigate any confounding factors that are affecting all monitoring stations equally. Pollution levels upstream of a STP therefore act as a control group, providing a plausible counterfactual level of pollution to that what is observed at downstream monitoring stations. 
+</p>
+
+<p>
+Formally, the effect of a sewage treatment plant on pollution is modeled as 
+$$Y_{ip\tau} = \sum_\tau \beta_\tau D_{ip} + \alpha_i + \gamma_{p\tau} + \varepsilon_{ip\tau}$$
+Here, \(Y_{ip\tau}\) is the pollution level measured at monitoring station \(i\), in the viscinity of STP \(p\), \(\tau\) years since the plant was built (\(\tau=0\) corresponds to the year in which the plant was built). The indicator variable \(D_{ip}\) is equal to one if monitoring station \(i\) is downstream of STP \(p\) (zero otherwise). The fixed effects \(\alpha_i\) and \(\gamma_{p\tau}\) control for average pollution levels at each monitoring station and any time-varying factors that affect all stations nearby a STP, respectively. The error term \(\varepsilon_{ip\tau}\) is assumed to be mean zero. 
+</p>
+
+<p>
+The coeffcients \(\beta_\tau\) therefore measures the difference between the average pollution levels at the downstream and upstream monitoring stations each year before and after STP construction. If STP construction is associated with a decrease in downstream pollution, \(\beta_\tau\) would zero in expectation whenever \(\tau <0\) (before an STP is contructed), then negative whenever \(\tau \geq 0\).
+</p>
+</div>
+
+<div id="outline-container-sec-3-1" class="outline-3">
+<h3 id="sec-3-1">Results</h3>
+<div class="outline-text-3" id="text-3-1">
+
+<div class="figure">
+<p><img src="./bod.png" alt="bod.png" width="500" />
+</p>
+<p><span class="figure-number">Figure 1:</span> Figure 1: Percentage change in BOD downstream of a STP relative to upstream BOD</p>
+</div>
+
+
+<div class="figure">
+<p><img src="./cod.png" alt="cod.png" />
+</p>
+<p><span class="figure-number">Figure 2:</span> Figure 2: Percentage change in COD downstream of a STP relative to upstream COD</p>
+</div>
+
+
+<div class="figure">
+<p><img src="./fcoli.png" alt="fcoli.png" />
+</p>
+<p><span class="figure-number">Figure 3:</span> Figure 3: Percentage change in FCOLI downstream of a STP relative to upstream FCOLI</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: \today</p>
+<p class="author">Author: Michael Jerman</p>
+<p class="date">Created: 2019-03-19 Tue 13:26</p>
+<p class="creator"><a href="http://www.gnu.org/software/emacs/">Emacs</a> 24.5.1 (<a href="http://orgmode.org">Org</a> mode 8.2.10)</p>
+<p class="validation"><a href="http://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>
